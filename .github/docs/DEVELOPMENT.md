@@ -24,6 +24,25 @@ npm run lint    # Next.js lint command (not configured with a custom config)
 
 The project is statically prerendered. No environment variables are required.
 
+## Deployment
+
+Production is hosted on Vercel:
+
+- **URL:** https://website14112026.vercel.app
+- **Vercel project:** `iamrohitv/website_14112026`
+- **Git integration:** linked to `iamrohitv/Website_14112026`, production branch `main`
+
+Pushes to `main` deploy automatically. To deploy manually from the project root:
+
+```bash
+vercel --prod        # build and publish to production
+vercel inspect website14112026.vercel.app
+```
+
+`vercel link` created a local `.env.local` containing a `VERCEL_OIDC_TOKEN`. It is git-ignored and not required for local development.
+
+Because `main` is a production branch, do not push unless the owner has approved the release.
+
 ## Editing map
 
 | Task | File(s) |

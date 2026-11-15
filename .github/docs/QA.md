@@ -13,6 +13,20 @@ next build (Next.js 16.4.6, Turbopack)
 
 Result: **passing**.
 
+## Production deployment
+
+| Check | Result |
+| --- | --- |
+| Platform | Vercel, project `iamrohitv/website_14112026` |
+| Deployment | `dpl_AAiYRg2XcMtUQExVWmPFyHCPFXkx` — `READY` |
+| Production URL | https://website14112026.vercel.app |
+| Public access | HTTP 200, no redirect, no authentication wall |
+| Response size | 95,796 bytes |
+| Page title | Hobbes — Run Conversational Product Demos, 24/7 |
+| Git integration | `iamrohitv/Website_14112026`, production branch `main` |
+
+The first production deployment was uploaded with `vercel --prod`. The project is now linked to GitHub, so later pushes to `main` build and deploy automatically.
+
 ## Desktop section geometry
 
 Captured with reduced motion at 1440 × 900. Reference page height is 6919 px.

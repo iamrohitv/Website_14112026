@@ -14,6 +14,9 @@ A high-fidelity, single-page recreation of the Hobbes product-demo landing page,
 | Interaction regression | 8 / 8 checks passing |
 | Runtime exceptions | None observed |
 | Repository | `main` branch, pushed to GitHub, tracking `origin/main` |
+| Live site | https://website14112026.vercel.app |
+| Vercel project | `iamrohitv/website_14112026` |
+| Git integration | `main` auto-deploys to production |
 
 ## Stack
 
@@ -112,3 +115,24 @@ origin  https://github.com/iamrohitv/Website_14112026.git
 ```
 
 The `main` branch is pushed to GitHub and tracks `origin/main`. Future changes should only be pushed when the repository owner asks.
+
+## Deployment
+
+Hosted on Vercel. The project is linked to the GitHub repository through the Vercel GitHub App, so every push to `main` triggers a production deployment.
+
+| Item | Value |
+| --- | --- |
+| Production URL | https://website14112026.vercel.app |
+| Deployment URL | https://website14112026-6791soswr-iamrohitv.vercel.app |
+| Vercel project | `iamrohitv/website_14112026` |
+| Framework preset | Next.js |
+| Production branch | `main` |
+| Deployment protection | Public — no authentication wall |
+
+Manual production deploy (from the project root):
+
+```bash
+vercel --prod
+```
+
+Because pushes deploy automatically, treat every push to `main` as a production release.

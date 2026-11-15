@@ -173,6 +173,45 @@ The documentation commits follow the feature history above.
 
 ---
 
+## 2026-11-15 — OpenCode agent (DeepSeek V4.1 Flash Free) — Vercel deployment and CLI authentication
+
+**Goal:** Authenticate the GitHub and Vercel CLIs, link the project, and publish a production deployment.
+
+**Changed:**
+
+- Installed Vercel CLI **65.16.0** globally with `npm install -g vercel`.
+- Authenticated GitHub CLI **2.103.3** as `iamrohitv` through the device flow (token stored in the OS keyring).
+- Authenticated Vercel CLI as `iamrohitv` through the device flow.
+- Created and linked the Vercel project `iamrohitv/website_14112026` (`prj_UHrokIrt0SbPV4IcGFlFkZbuuPDp`).
+- Deployed to production with `vercel --prod`:
+  - Deployment: `dpl_AAiYRg2XcMtUQExVWmPFyHCPFXkx` (`READY`)
+  - Deployment URL: `https://website14112026-6791soswr-iamrohitv.vercel.app`
+  - Production alias: `https://website14112026.vercel.app`
+- The initial automatic Git link failed because the Vercel GitHub App was restricted to selected repositories. The owner granted access to `Website_14112026`, then `vercel git connect` succeeded.
+- Confirmed the project link: type `github`, org `iamrohitv`, repo `Website_14112026`, production branch `main`.
+- Updated `.github/README.md`, `DEVELOPMENT.md`, `QA.md`, and `HANDOFF.md` with deployment details and the new push policy.
+
+**Decisions / why:**
+
+- Used the standard Vercel Git integration rather than a custom GitHub Actions deploy, so pushes to `main` deploy natively without storing a Vercel token in the repository.
+- Kept all credentials outside the repo; none are written to documentation.
+- `vercel link` generated `.env.local` with a `VERCEL_OIDC_TOKEN`; it stays git-ignored and is not needed for local builds.
+- Documented that pushing `main` is now a production release and still requires explicit owner approval.
+
+**Verified:**
+
+- `gh auth status` → logged in to `github.com` as `iamrohitv`.
+- `vercel whoami` → `iamrohitv`.
+- `curl https://website14112026.vercel.app` → HTTP **200**, 95,796 bytes, correct page title, no redirect or authentication wall.
+- Vercel API project record → `link.type: github`, `link.repo: Website_14112026`, `link.productionBranch: main`.
+
+**Left off / next:**
+
+- Deployment is live and the Git integration is active.
+- The documentation commit for this entry is local; pushing it will trigger the first Git-based production deployment and requires owner approval.
+
+---
+
 ## Template for the next entry
 
 ```md
