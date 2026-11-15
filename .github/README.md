@@ -13,7 +13,7 @@ A high-fidelity, single-page recreation of the Hobbes product-demo landing page,
 | Responsive checks | 390 px, 768 px, 1440 px |
 | Interaction regression | 8 / 8 checks passing |
 | Runtime exceptions | None observed |
-| Repository | `main` branch, `origin` configured, **not pushed** |
+| Repository | `main` branch, pushed to GitHub, tracking `origin/main` |
 
 ## Stack
 
@@ -111,4 +111,4 @@ All project documentation lives inside `.github` by request.
 origin  https://github.com/iamrohitv/Website_14112026.git
 ```
 
-The commits in this repository are local only. Nothing has been pushed.
+The `main` branch is pushed to GitHub and tracks `origin/main`. Future changes should only be pushed when the repository owner asks.

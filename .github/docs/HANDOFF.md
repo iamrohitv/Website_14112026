@@ -11,7 +11,7 @@
 - Interaction suite: **8/8** passing.
 - Local Git repository on `main` with a clean thematic commit history.
 - `origin` points at `https://github.com/iamrohitv/Website_14112026.git`.
-- **Nothing has been pushed.**
+- `main` is pushed and tracks `origin/main`.
 
 ## Read order
 
@@ -52,7 +52,7 @@ Expected: clean worktree apart from ignored artifacts; interaction suite `8/8`; 
 
 ## Repository rules
 
-- **Do not push.** The owner explicitly requested local commits only. Push only after a new explicit instruction.
+- **Do not push without an explicit request.** The initial history has been published, but future pushes still require the owner's approval.
 - **Do not rewrite history** unless the owner asks. The commit sequence is intentional.
 - **Do not add a root README.** The project README lives only at `.github/README.md`.
 - **Keep project docs in `.github/docs/`.** This includes any new `.md` files you create.

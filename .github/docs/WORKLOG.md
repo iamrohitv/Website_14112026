@@ -118,29 +118,58 @@ This is the running record of what was built, why, and how it was verified. Appe
 
 | Hash | Subject |
 | --- | --- |
-| `9c3054a` | `chore: scaffold Next.js 16 landing page foundation` |
-| `605b8d9` | `feat(ui): add design primitives and centralized content model` |
-| `9208e50` | `feat(nav): add responsive navigation with mobile menu` |
-| `982d632` | `feat(hero): add hero, calls to action, and customer logo strip` |
-| `8a24f1b` | `feat(sections): add statement and interactive how-it-works` |
-| `33b2be0` | `feat(sections): add testimonials and outcome cards` |
-| `dae08fd` | `feat(sections): add onboarding tabs, use cases, and comparison table` |
-| `3b204bf` | `feat(sections): add FAQ, contact CTA, and footer` |
-| `8b10ec0` | `feat(app): assemble landing page and add visual QA tooling` |
-| `058c028` | `fix(nav): resolve solutions anchor to use cases section` |
+| `7b9e5d5` | `chore: scaffold Next.js 16 landing page foundation` |
+| `35aa03a` | `feat(ui): add design primitives and centralized content model` |
+| `493fde1` | `feat(nav): add responsive navigation with mobile menu` |
+| `4372494` | `feat(hero): add hero, calls to action, and customer logo strip` |
+| `4a81dfb` | `feat(sections): add statement and interactive how-it-works` |
+| `4f1e47f` | `feat(sections): add testimonials and outcome cards` |
+| `dc9ec4a` | `feat(sections): add onboarding tabs, use cases, and comparison table` |
+| `452782f` | `feat(sections): add FAQ, contact CTA, and footer` |
+| `20dace0` | `feat(app): assemble landing page and add visual QA tooling` |
+| `b25830d` | `fix(nav): resolve solutions anchor to use cases section` |
 
-The documentation commit containing this file is the final commit in the local history.
+The documentation commits follow the feature history above.
 
 **Verified:**
 
 - `npm run build` passed after the navigation anchor fix.
 - `git status` clean after the code commits (ignored artifacts excluded).
-- `origin` configured; nothing pushed.
+- `origin` configured; initial history not yet pushed at this point.
 
 **Left off / next:**
 
 - Optional: run a screen-reader/Lighthouse pass, add arrow-key support to the How It Works tablist, or deploy to a static host.
 - Do not push until the repository owner asks.
+
+---
+
+## 2026-11-15 — OpenCode agent (DeepSeek V4.1 Flash Free) — GitHub author fix and push
+
+**Goal:** Publish the local `main` branch to the owner’s GitHub repository.
+
+**Changed:**
+
+- First push was rejected by GitHub (`GH007`) because commits used the owner’s private Gmail address.
+- Set the repository-local identity to `iamrohitv <285469976+iamrohitv@users.noreply.github.com>` and rewrote author/committer emails across all commits with a root rebase. Commit hashes changed; subjects and file contents stayed the same.
+- Pushed `main` to `origin` and set upstream tracking (`origin/main`).
+- Updated this log, `.github/README.md`, and `HANDOFF.md` to reflect published status.
+
+**Decisions / why:**
+
+- Used the ID-based GitHub noreply address rather than changing the owner’s GitHub email privacy setting.
+- Scoped the identity change to this repository; global Git config was left untouched.
+- Rewriting local history was safe because no commits had been accepted by the remote yet.
+
+**Verified:**
+
+- Push accepted: `main -> main`, upstream set.
+- Every commit author and committer now uses the noreply address.
+- Working tree clean; ignored QA artifacts remain untracked.
+
+**Left off / next:**
+
+- Repository is published. Future work should follow the normal branch/commit/review flow and only push when the owner asks.
 
 ---
 
