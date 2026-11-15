@@ -1,0 +1,108 @@
+# Agent / Model Handoff
+
+**Read this first when switching tools, agents, or models.** The repository is intentionally self-describing so work can continue without the previous chat history.
+
+## Current status
+
+- The Hobbes landing page recreation is **complete**.
+- Production build passes; the page is statically prerendered.
+- Desktop reference matched at **1440 × 6919**.
+- Responsive checks completed at **390**, **768**, and **1440**.
+- Interaction suite: **8/8** passing.
+- Local Git repository on `main` with a clean thematic commit history.
+- `origin` points at `https://github.com/iamrohitv/Website_14112026.git`.
+- **Nothing has been pushed.**
+
+## Read order
+
+1. `.github/README.md` — project overview and commands
+2. `.github/docs/ARCHITECTURE.md` — how the code is organized
+3. `.github/docs/DESIGN.md` — visual system and reference measurements
+4. `.github/docs/QA.md` — what was verified and what is approximate
+5. `.github/docs/WORKLOG.md` — chronological actions and decisions
+6. This file — current state, guardrails, and next steps
+
+## Where things live
+
+| Concern | Location |
+| --- | --- |
+| Page composition | `app/page.tsx` |
+| Global tokens, type, buttons, reveals | `app/globals.css` |
+| Copy/data | `lib/content.ts` |
+| Section markup | `components/sections/*.tsx` |
+| Section styling | `components/sections/*.module.css` |
+| Navbar | `components/Navbar.tsx` |
+| Shared UI | `components/ui/` |
+| Visual QA tools | `scripts/` |
+| Documentation | `.github/` |
+
+## Resume checklist
+
+```bash
+git status
+git log --oneline -12
+npm install          # only if node_modules is missing
+npm run dev
+node scripts/interact.mjs
+node scripts/shot.mjs http://localhost:3000 full.png 1440 900
+npm run build
+```
+
+Expected: clean worktree apart from ignored artifacts; interaction suite `8/8`; page height `1440 × 6919`; build passes.
+
+## Repository rules
+
+- **Do not push.** The owner explicitly requested local commits only. Push only after a new explicit instruction.
+- **Do not rewrite history** unless the owner asks. The commit sequence is intentional.
+- **Do not add a root README.** The project README lives only at `.github/README.md`.
+- **Keep project docs in `.github/docs/`.** This includes any new `.md` files you create.
+- **Leave root `AGENTS.md` alone.** `next dev` regenerates it; it is framework config, not documentation.
+- **Do not force-add** `shots/`, `.ref/`, `.next/`, `node_modules/`, or `next-env.d.ts`.
+- **Do not use the current `hihobbes.com`** as a reference; it has been redesigned and does not match the screenshot.
+- Use conventional commits and keep them thematic. Update `WORKLOG.md` after meaningful work.
+
+## What is done
+
+- Full 11-section page, desktop geometry, typography, imagery, and copy.
+- Mobile menu, statement scroll reveal, How It Works switching, Getting Started tabs (click + keyboard), FAQ switching, section reveals.
+- Responsive footer wordmark, layout transitions at all major breakpoints.
+- Reduced-motion behavior and focus-visible states.
+- Local QA tooling and final clean build.
+- Documentation and local Git history.
+
+## Known gaps / optional next work
+
+1. **How It Works tablist keyboard navigation** — tabs use `role="tab"` and roving `tabIndex`, but Arrow/Home/End keys are not wired up. Click/Enter/Space work. Fix in `components/sections/HowItWorks.tsx` if accessibility completeness is required.
+2. **Accessibility audit** — no automated axe or Lighthouse run, and no real screen-reader pass.
+3. **Deployment** — no host configured. The app is static and can be deployed to Vercel or any static host.
+4. **Preview fidelity** — the product app panel is an approximation of blurred reference art. Do not chase product-UI details that do not exist in the source screenshot.
+5. **Sub-pixel polish** — How It Works card is 4 px lower than reference; footer text within 1–2 px. These are documented, not blockers.
+
+## Known pitfalls
+
+- **Live reference drift:** `hihobbes.com` now uses Framer and “Talk to Hobbes”. Ignore it.
+- **Reduced motion in probes:** `[data-reveal]` elements below the fold carry a 22 px `translateY` when reduced motion is not active. Screenshots use reduced motion; raw DOM probes may not.
+- **PowerShell encoding:** redirecting probe output with `>` produces UTF-16. Use `Out-File -Encoding utf8` or parse as UTF-16.
+- **Chrome path:** QA scripts hardcode `C:\Program Files\Google\Chrome\Application\chrome.exe`.
+- **QA ports:** `shot.mjs`/`probe.mjs` use 9334; `interact.mjs` uses 9335.
+- **Local-only reference assets:** `scripts/compare.py` needs `.ref/` and `shots/ref1440.png`, which are not committed.
+- **Windows line endings:** Git may report LF → CRLF warnings when staging; this is expected on this machine.
+
+## Working agreement for the next agent/model
+
+1. Check `git status` and `git log --oneline` before changing anything.
+2. Read the relevant doc above; do not rely on this conversation.
+3. Make the smallest coherent change; preserve the existing visual language and section structure.
+4. Run `node scripts/interact.mjs` after interaction changes and `npm run build` before committing.
+5. Append an entry to `.github/docs/WORKLOG.md` describing the action, decision, and verification.
+6. Update this handoff if the status, next steps, or guardrails change.
+7. Commit with a conventional message; do not push.
+
+## Owner preferences captured so far
+
+- Recreate the reference exactly, with readable, well-organized code.
+- Use Next.js.
+- README only in `.github`; other Markdown docs under `.github/docs/`.
+- A running Markdown log of agent actions, because the owner switches agents and models.
+- Conventional, meaningful commits — not one giant commit and not hundreds of tiny ones.
+- Local commits only; no push unless explicitly requested.
