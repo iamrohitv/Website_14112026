@@ -17,15 +17,15 @@ Result: **passing**.
 
 | Check | Result |
 | --- | --- |
-| Platform | Vercel, project `iamrohitv/website_14112026` |
-| Deployment | `dpl_AAiYRg2XcMtUQExVWmPFyHCPFXkx` — `READY` |
-| Production URL | https://website14112026.vercel.app |
+| Platform | Vercel, project `iamrohitv/hobbesite` |
+| Deployment | `dpl_DLBWtxoQy6VTztVUfx74Nd2NSZC3` — `READY` |
+| Production URL | https://hobbesite.vercel.app |
 | Public access | HTTP 200, no redirect, no authentication wall |
 | Response size | 95,796 bytes |
 | Page title | Hobbes — Run Conversational Product Demos, 24/7 |
 | Git integration | `iamrohitv/Website_14112026`, production branch `main` |
 
-The first production deployment was uploaded with `vercel --prod`. The project is now linked to GitHub, so later pushes to `main` build and deploy automatically.
+The first production deployment was uploaded with `vercel --prod`. The project is now linked to GitHub, so later pushes to `main` build and deploy automatically. After the project was renamed to `hobbesite`, both `hobbesite.vercel.app` and the original `website14112026.vercel.app` returned HTTP 200.
 
 ## Desktop section geometry
 

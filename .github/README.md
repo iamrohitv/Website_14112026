@@ -14,8 +14,8 @@ A high-fidelity, single-page recreation of the Hobbes product-demo landing page,
 | Interaction regression | 8 / 8 checks passing |
 | Runtime exceptions | None observed |
 | Repository | `main` branch, pushed to GitHub, tracking `origin/main` |
-| Live site | https://website14112026.vercel.app |
-| Vercel project | `iamrohitv/website_14112026` |
+| Live site | https://hobbesite.vercel.app |
+| Vercel project | `iamrohitv/hobbesite` |
 | Git integration | `main` auto-deploys to production |
 
 ## Stack
@@ -122,12 +122,14 @@ Hosted on Vercel. The project is linked to the GitHub repository through the Ver
 
 | Item | Value |
 | --- | --- |
-| Production URL | https://website14112026.vercel.app |
-| Deployment URL | https://website14112026-6791soswr-iamrohitv.vercel.app |
-| Vercel project | `iamrohitv/website_14112026` |
+| Production URL | https://hobbesite.vercel.app |
+| Deployment URL | https://hobbesite-r819xsdju-iamrohitv.vercel.app |
+| Vercel project | `iamrohitv/hobbesite` |
 | Framework preset | Next.js |
 | Production branch | `main` |
 | Deployment protection | Public — no authentication wall |
+
+The previous `website14112026.vercel.app` domain remains attached to the project and serves the same production deployment.
 
 Manual production deploy (from the project root):
 

@@ -212,6 +212,38 @@ The documentation commits follow the feature history above.
 
 ---
 
+## 2026-11-15 — OpenCode agent (DeepSeek V4.1 Flash Free) — Rename Vercel project to hobbesite
+
+**Goal:** Give the deployment a cleaner production URL.
+
+**Changed:**
+
+- Renamed the Vercel project `website_14112026` → **`hobbesite`** with `vercel project rename`.
+- Added `hobbesite.vercel.app` as a project domain through the Vercel API.
+- Deployed production again: `dpl_DLBWtxoQy6VTztVUfx74Nd2NSZC3` (`READY`), deployment URL `https://hobbesite-r819xsdju-iamrohitv.vercel.app`.
+- Removed an accidental empty duplicate project. Running `vercel link --yes` with the stale local project name created a second `website_14112026` project (zero deployments); it was deleted with `vercel project delete --confirm-name`.
+- Relinked the working directory to `hobbesite` with `vercel link --yes --project hobbesite`.
+- Updated all current deployment references in `README.md`, `DEVELOPMENT.md`, `QA.md`, and `HANDOFF.md`.
+
+**Decisions / why:**
+
+- Kept the original `website14112026.vercel.app` domain attached so existing links keep working; the new `hobbesite.vercel.app` is the canonical URL in docs.
+- The GitHub integration survived the rename because the Vercel project ID (`prj_UHrokIrt0SbPV4IcGFlFkZbuuPDp`) did not change.
+
+**Verified:**
+
+- `vercel project inspect hobbesite` → project exists with the original project ID.
+- Vercel API → `link.type: github`, repo `Website_14112026`, production branch `main`.
+- `https://hobbesite.vercel.app` → HTTP **200**, 95,796 bytes, correct title.
+- `https://website14112026.vercel.app` → HTTP **200** (old domain still aliases the same project).
+- Project list contains only `hobbesite`; the duplicate is gone.
+
+**Left off / next:**
+
+- Docs commit is local; pushing it will trigger a production deploy and requires owner approval.
+
+---
+
 ## Template for the next entry
 
 ```md

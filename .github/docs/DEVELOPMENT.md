@@ -28,15 +28,15 @@ The project is statically prerendered. No environment variables are required.
 
 Production is hosted on Vercel:
 
-- **URL:** https://website14112026.vercel.app
-- **Vercel project:** `iamrohitv/website_14112026`
+- **URL:** https://hobbesite.vercel.app
+- **Vercel project:** `iamrohitv/hobbesite`
 - **Git integration:** linked to `iamrohitv/Website_14112026`, production branch `main`
 
 Pushes to `main` deploy automatically. To deploy manually from the project root:
 
 ```bash
 vercel --prod        # build and publish to production
-vercel inspect website14112026.vercel.app
+vercel inspect hobbesite.vercel.app
 ```
 
 `vercel link` created a local `.env.local` containing a `VERCEL_OIDC_TOKEN`. It is git-ignored and not required for local development.

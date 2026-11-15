@@ -12,8 +12,9 @@
 - Local Git repository on `main` with a clean thematic commit history.
 - `origin` points at `https://github.com/iamrohitv/Website_14112026.git`.
 - `main` is pushed and tracks `origin/main`.
-- **Live at https://website14112026.vercel.app** — public, HTTP 200, no auth wall.
-- Vercel project `iamrohitv/website_14112026` is linked to the GitHub repo; pushes to `main` deploy to production automatically.
+- **Live at https://hobbesite.vercel.app** — public, HTTP 200, no auth wall.
+- Vercel project `iamrohitv/hobbesite` is linked to the GitHub repo; pushes to `main` deploy to production automatically.
+- The old `website14112026.vercel.app` domain remains attached and serves the same site.
 - GitHub CLI and Vercel CLI are authenticated as `iamrohitv` on this machine (credentials are stored outside the repo).
 
 ## Read order
@@ -78,7 +79,7 @@ Expected: clean worktree apart from ignored artifacts; interaction suite `8/8`; 
 
 1. **How It Works tablist keyboard navigation** — tabs use `role="tab"` and roving `tabIndex`, but Arrow/Home/End keys are not wired up. Click/Enter/Space work. Fix in `components/sections/HowItWorks.tsx` if accessibility completeness is required.
 2. **Accessibility audit** — no automated axe or Lighthouse run, and no real screen-reader pass.
-3. **Deployment** — live on Vercel and linked to GitHub. Manual deploys: `vercel --prod`; inspect with `vercel project inspect website_14112026`.
+3. **Deployment** — live on Vercel and linked to GitHub. Manual deploys: `vercel --prod`; inspect with `vercel project inspect hobbesite`.
 4. **Preview fidelity** — the product app panel is an approximation of blurred reference art. Do not chase product-UI details that do not exist in the source screenshot.
 5. **Sub-pixel polish** — How It Works card is 4 px lower than reference; footer text within 1–2 px. These are documented, not blockers.
 
@@ -93,6 +94,8 @@ Expected: clean worktree apart from ignored artifacts; interaction suite `8/8`; 
 - **Windows line endings:** Git may report LF → CRLF warnings when staging; this is expected on this machine.
 - **Pushes deploy to production:** Vercel is linked to `main`. A push is no longer just a history update — it publishes the site. Get explicit approval first.
 - **Vercel GitHub app access:** The app is restricted to selected repositories. If a new repo will not link, grant access at https://github.com/settings/installations/160100130.
+- **Never run `vercel link --yes` against a stale link:** it can create a new project instead of relinking. Use `vercel link --yes --project hobbesite`.
+- **Vercel project name:** the project is `hobbesite`. The original `website_14112026` project was an accidental empty duplicate and has been deleted.
 - **`.env.local`:** `vercel link` writes `.env.local` with a VERCEL_OIDC_TOKEN. It is git-ignored; do not commit it.
 
 ## Working agreement for the next agent/model
