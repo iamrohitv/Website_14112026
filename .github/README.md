@@ -10,6 +10,7 @@ A high-fidelity, single-page recreation of the Hobbes product-demo landing page,
 | --- | --- |
 | Production build | Passing (`npm run build`) |
 | Desktop reference | 1440 × 6919 px |
+| Rendered page | 1440 × 7044 px (reference plus a +3 px readability pass on body/UI text) |
 | Responsive checks | 390 px, 768 px, 1440 px |
 | Interaction regression | 8 / 8 checks passing |
 | Runtime exceptions | None observed |
@@ -78,16 +79,16 @@ scripts/
 | 1 | Hero + customer logo strip | — | 994 px |
 | 2 | Statement | — | 472 px |
 | 3 | How It Works | `#how-it-works`, `#platform` | 753 px |
-| 4 | Testimonials | — | 589 px |
-| 5 | Outcomes | `#outcomes` | 577 px |
-| 6 | Getting Started | `#getting-started` | 1026 px |
+| 4 | Testimonials | — | 603 px |
+| 5 | Outcomes | `#outcomes` | 586 px |
+| 6 | Getting Started | `#getting-started` | 1056 px |
 | 7 | Use Cases | `#use-cases`, `#solutions` | 445 px |
 | 8 | Comparison | `#comparison` | 593 px |
-| 9 | FAQ | `#faq` | 513 px |
+| 9 | FAQ | `#faq` | 577 px |
 | 10 | Contact CTA | `#contact` | 306 px |
-| 11 | Footer | — | 651 px |
+| 11 | Footer | — | 659 px |
 
-Total desktop page height: **6919 px**.
+Total desktop page height: **7044 px** (6919 px reference plus the +3 px readability pass).
 
 ## Documentation
 

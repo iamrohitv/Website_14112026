@@ -81,7 +81,7 @@ node scripts/shot.mjs http://localhost:3000 full.png 1440 900
 - Writes `shots/full.png`.
 - Prints each section’s `y`, `height`, and `width`, plus the full-page height.
 - Uses reduced motion so reveal transforms do not affect measurements.
-- Reference desktop expectation: `1440 × 6919`.
+- Reference desktop expectation: `1440 × 6919`. The current build renders `1440 × 7044` because small/body text was raised by 3 px for readability; treat 7044 as the regression baseline and 6919 as the design reference.
 
 Useful checks:
 

@@ -66,6 +66,38 @@ Light band starts at 3381 and ends at 5448; FAQ dark band ends at 5961.
 
 Mobile footer uses a `left: 0` wordmark at 21vw (≤480 px) and 20vw (≤800 px); desktop keeps the scaled 237 px treatment.
 
+## Readability pass (2026-11-15)
+
+Owner feedback was that small and body text read too small. Every small/body/UI `font-size` declaration was raised by **3 px** in a single pass. Display headings (`.display`, `.h2`, `.h3`), brand marks, the footer wordmark, and product-mockup micro-text were deliberately left untouched so the hierarchy and the mock-app layout stay intact.
+
+Current geometry at 1440 × 900. The reference geometry above is still the design target; this table is what the site renders after the readability pass.
+
+| Section | Top (px) | Height (px) |
+| --- | ---: | ---: |
+| Hero | 0 | 994 |
+| Statement | 994 | 472 |
+| How It Works | 1466 | 753 |
+| Testimonials | 2219 | 603 |
+| Outcomes | 2821 | 586 |
+| Getting Started | 3408 | 1056 |
+| Use Cases | 4464 | 445 |
+| Comparison | 4908 | 593 |
+| FAQ | 5501 | 577 |
+| Contact CTA | 6078 | 306 |
+| Footer | 6384 | 659 |
+| **Page** | **0** | **7044** |
+
+| Viewport | Page height |
+| --- | ---: |
+| 390 × 844 | 8801 px |
+| 768 × 1024 | 8136 px |
+| 1024 × 900 | 6914 px |
+| 1440 × 900 | 7044 px |
+
+- `npm run build` passes.
+- Interaction suite **8/8** when run against `next start` (production build).
+- No clipped copy and no horizontal overflow at any of the four widths; sections only grow by the extra line height the larger text needs.
+
 ## Interaction regression
 
 `node scripts/interact.mjs` — **8/8 checks passed**:

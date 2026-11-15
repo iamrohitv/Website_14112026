@@ -6,9 +6,10 @@
 
 - The Hobbes landing page recreation is **complete**.
 - Production build passes; the page is statically prerendered.
-- Desktop reference matched at **1440 × 6919**.
-- Responsive checks completed at **390**, **768**, and **1440**.
-- Interaction suite: **8/8** passing.
+- Desktop reference matched at **1440 × 6919**, then rendered at **1440 × 7044** after a deliberate **+3 px readability pass** on small and body text.
+- Display headings, brand marks, the footer wordmark, and mockup micro-text keep their original sizes.
+- Responsive checks completed at **390**, **768**, **1024**, and **1440**.
+- Interaction suite: **8/8** passing. Run it against `next start`; the dev server can hot-reload mid-run and reset component state, which shows up as false failures.
 - Local Git repository on `main` with a clean thematic commit history.
 - `origin` points at `https://github.com/iamrohitv/Website_14112026.git`.
 - `main` is pushed and tracks `origin/main`.
@@ -52,7 +53,7 @@ node scripts/shot.mjs http://localhost:3000 full.png 1440 900
 npm run build
 ```
 
-Expected: clean worktree apart from ignored artifacts; interaction suite `8/8`; page height `1440 × 6919`; build passes.
+Expected: clean worktree apart from ignored artifacts; interaction suite `8/8`; page height `1440 × 7044` (`6919` is the pre-readability-pass reference); build passes.
 
 ## Repository rules
 

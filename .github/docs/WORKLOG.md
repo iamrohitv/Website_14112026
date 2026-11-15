@@ -244,6 +244,35 @@ The documentation commits follow the feature history above.
 
 ---
 
+## 2026-11-15 — OpenCode agent — +3 px readability pass on small and body text
+
+**Goal:** The owner found the small/body copy a little too small and asked for +3 px in total, without changing the design's feel.
+
+**Changed:**
+
+- Raised every small/body/UI `font-size` by 3 px across 12 stylesheets: `app/globals.css` (body 16 → 19, `.body-copy` 15 → 18, `.eyebrow-copy` 14 → 17, `.badge` 9.5 → 12.5, `.btn`/`.btn-sm` 11.5 → 14.5), `Navbar.module.css` (link 12.5 → 15.5, mobile index 10 → 13), and the eleven section modules (intro copy, comparison table, FAQ bubbles/pills, footer links, testimonials, use-case copy, hero subtitle, tab labels/descriptions).
+- Left `.display`, `.h2`, `.h3`, `.logo`, the footer wordmark, and product-mockup micro-text untouched.
+- `scripts/interact.mjs` now polls for `document.readyState === "complete"` and for `#mobile-menu` instead of sleeping a fixed 1800 ms before the first evaluate.
+
+**Decisions / why:**
+
+- Body/UI text grew; display type did not. Keeping the headings fixed preserves the reference hierarchy and prevents the hero and statement from reflowing.
+- Mockup micro-text stayed at its original size because the product panel is a fixed-proportion illustration; scaling it broke the layout.
+- The interaction suite was giving false failures: `next dev` recompiled and hot-reloaded mid-run, resetting menu and FAQ state. The suite now runs against a production build (`next start`), which reports 8/8.
+
+**Verified:**
+
+- `npm run build` passes.
+- Page heights: 1440 → 7044 px, 1024 → 6914 px, 768 → 8136 px, 390 → 8801 px; no clipped copy, no horizontal overflow.
+- Interaction suite 8/8 against `next start`.
+- Screenshots reviewed at all four widths.
+
+**Left off / next:**
+
+- Readability pass is committed and pushed at the owner's request; the resulting Vercel production deploy should be confirmed.
+
+---
+
 ## Template for the next entry
 
 ```md
