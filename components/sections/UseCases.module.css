@@ -1,7 +1,13 @@
 .section {
+  position: relative;
   padding-block: 46px 89px;
   background: var(--light-bg);
   color: var(--light-ink);
+}
+
+.anchor {
+  position: absolute;
+  top: 0;
 }
 
 .head {

@@ -12,6 +12,7 @@ const icons = {
 export function UseCases() {
   return (
     <section className={styles.section} id="use-cases" aria-labelledby="use-cases-title">
+      <span id="solutions" className={styles.anchor} aria-hidden="true" />
       <div className="container">
         <div className={styles.head} data-reveal>
           <Badge tone="light">Use Cases</Badge>
