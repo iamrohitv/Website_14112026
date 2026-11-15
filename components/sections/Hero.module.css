@@ -1,0 +1,208 @@
+.hero {
+  position: relative;
+  min-height: clamp(780px, 69vw, 994px);
+  display: flex;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.backgroundImage {
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 12, 15, 0.06) 0%, rgba(10, 12, 15, 0) 18%);
+}
+
+.fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 14, 13, 0) 62%,
+    rgba(15, 14, 13, 0.12) 75%,
+    rgba(15, 14, 13, 0.58) 90%,
+    var(--bg) 100%
+  );
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  min-height: inherit;
+  padding-top: clamp(118px, 10.95vw, 158px);
+  padding-bottom: clamp(72px, 9.6vw, 138px);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 760px;
+  text-align: center;
+  animation: heroIn 1.2s var(--ease-out) both;
+}
+
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.badgeWrap {
+  margin-bottom: 10px;
+}
+
+.title {
+  font-size: clamp(40px, 3.75vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.004em;
+  color: rgba(255, 255, 255, 0.96);
+  text-wrap: balance;
+  text-shadow: 0 2px 36px rgba(9, 12, 16, 0.16);
+}
+
+.subtitle {
+  max-width: 580px;
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  letter-spacing: -0.008em;
+  color: rgba(255, 255, 255, 0.6);
+  text-shadow: 0 1px 18px rgba(9, 12, 16, 0.2);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.talk {
+  padding: 0 17px;
+}
+
+.logoRow {
+  display: grid;
+  grid-template-columns: repeat(7, max-content);
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  width: 100%;
+  max-width: 912px;
+  margin-top: auto;
+  padding-top: 90px;
+  color: rgba(255, 255, 255, 0.78);
+  opacity: 0.37;
+}
+
+.logoItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.logoItem svg {
+  opacity: 0.9;
+  width: 15px;
+  height: 15px;
+}
+
+.logoBold {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.logoWide {
+  letter-spacing: -0.01em;
+}
+
+.logoSerif {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+@media (max-width: 980px) {
+  .hero {
+    min-height: 800px;
+  }
+
+  .inner {
+    padding-top: 132px;
+    padding-bottom: 64px;
+  }
+
+  .logoRow {
+    grid-template-columns: repeat(4, max-content);
+    justify-content: center;
+    gap: 22px 34px;
+    padding-top: 80px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 720px;
+  }
+
+  .inner {
+    padding-top: 112px;
+    padding-bottom: 42px;
+  }
+
+  .title {
+    font-size: clamp(38px, 10.8vw, 52px);
+  }
+
+  .subtitle {
+    max-width: 330px;
+    font-size: 12.5px;
+  }
+
+  .actions {
+    margin-top: 18px;
+  }
+
+  .logoRow {
+    grid-template-columns: repeat(3, max-content);
+    gap: 20px 28px;
+    padding-top: 60px;
+    opacity: 0.34;
+  }
+
+  .logoItem {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 410px) {
+  .logoRow {
+    grid-template-columns: repeat(2, max-content);
+    row-gap: 18px;
+  }
+}
