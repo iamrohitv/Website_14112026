@@ -73,7 +73,18 @@ async function open(width, height) {
   await cdp.send("Emulation.setEmulatedMedia", {
     features: [{ name: "prefers-reduced-motion", value: "reduce" }],
   });
-  await sleep(1800);
+  // Wait for the document to be interactive rather than guessing with a fixed sleep,
+  // otherwise the very first evaluate can run against about:blank.
+  const deadline = Date.now() + 20000;
+  while (Date.now() < deadline) {
+    const { result } = await cdp.send("Runtime.evaluate", {
+      expression: `document.readyState === "complete" && !!document.getElementById("mobile-menu")`,
+      returnByValue: true,
+    });
+    if (result.value === true) break;
+    await sleep(100);
+  }
+  await sleep(400);
   return { cdp, chrome, dir, ws };
 }
 
