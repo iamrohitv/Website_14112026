@@ -100,7 +100,7 @@
 .quote p {
   color: rgba(255, 255, 255, 0.84);
   font-family: "Geist", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 19.2px;
+  font-size: 22.2px;
   line-height: 26px;
   letter-spacing: -0.015em;
   text-transform: capitalize;
@@ -134,7 +134,7 @@
 
 .name {
   color: rgba(255, 255, 255, 0.72);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1;
@@ -143,7 +143,7 @@
 
 .role {
   color: rgba(255, 255, 255, 0.3);
-  font-size: 9.5px;
+  font-size: 12.5px;
   letter-spacing: -0.005em;
   line-height: 1.15;
   white-space: nowrap;
@@ -208,7 +208,7 @@
   }
 
   .quote p {
-    font-size: 17px;
+    font-size: 20px;
     line-height: 24px;
   }
 

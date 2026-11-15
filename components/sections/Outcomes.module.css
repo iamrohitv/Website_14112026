@@ -25,7 +25,7 @@
   max-width: 250px;
   justify-self: end;
   color: rgba(255, 255, 255, 0.32);
-  font-size: 11.5px;
+  font-size: 14.5px;
   line-height: 1.55;
   letter-spacing: -0.005em;
 }
@@ -109,7 +109,7 @@
   max-width: 310px;
   margin-top: 6px;
   color: rgba(255, 255, 255, 0.32);
-  font-size: 11.5px;
+  font-size: 14.5px;
   line-height: 1.5;
   letter-spacing: -0.005em;
 }
@@ -523,7 +523,7 @@
   }
 
   .copy p {
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .metricValue {

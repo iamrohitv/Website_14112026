@@ -75,7 +75,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 19px;
   line-height: 1.45;
   font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
   -webkit-font-smoothing: antialiased;
@@ -171,7 +171,7 @@ ol {
 }
 
 .body-copy {
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.55;
   letter-spacing: -0.01em;
   color: var(--ink-muted);
@@ -182,7 +182,7 @@ ol {
 }
 
 .eyebrow-copy {
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.5;
   letter-spacing: -0.012em;
   color: var(--ink-faint);
@@ -198,7 +198,7 @@ ol {
   min-height: 21px;
   padding: 3px 9px 3px 7px;
   border-radius: 999px;
-  font-size: 9.5px;
+  font-size: 12.5px;
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0.005em;
@@ -248,7 +248,7 @@ ol {
   padding: 0 23px;
   border-radius: 999px;
   border: 1px solid transparent;
-  font-size: 11.5px;
+  font-size: 14.5px;
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.005em;
@@ -327,7 +327,7 @@ ol {
 .btn-sm {
   height: 32px;
   padding: 0 23px;
-  font-size: 11.5px;
+  font-size: 14.5px;
 }
 
 /* ---------------------------------- Logo --------------------------------- */

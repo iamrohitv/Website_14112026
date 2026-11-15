@@ -64,7 +64,7 @@
   border: 1px solid rgba(18, 18, 17, 0.1);
   background: rgba(255, 255, 255, 0.6);
   color: rgba(18, 18, 17, 0.66);
-  font-size: 9.5px;
+  font-size: 12.5px;
   font-weight: 450;
   line-height: 1;
   letter-spacing: -0.005em;
@@ -93,7 +93,7 @@
   max-width: 290px;
   margin-top: 7px;
   color: rgba(18, 18, 17, 0.46);
-  font-size: 11.5px;
+  font-size: 14.5px;
   line-height: 1.52;
   letter-spacing: -0.005em;
 }
