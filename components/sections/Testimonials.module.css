@@ -1,0 +1,218 @@
+.section {
+  position: relative;
+  padding-block: 18px 134px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 54px;
+}
+
+.title {
+  max-width: 480px;
+}
+
+.railViewport {
+  position: relative;
+  width: min(calc(100% - (var(--pad) * 2)), var(--container));
+  margin-inline: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 110px,
+    #000 calc(100% - 110px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 110px,
+    #000 calc(100% - 110px),
+    transparent 100%
+  );
+}
+
+.railViewport::-webkit-scrollbar {
+  display: none;
+}
+
+.rail {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  margin-left: -86px;
+  padding-right: 110px;
+  scrollbar-width: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 437px;
+  min-height: 280px;
+  flex: 0 0 auto;
+  padding: 24px 22px 32px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0)) padding-box,
+    #141312;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 18px 50px rgba(0, 0, 0, 0.16);
+  outline: none;
+  transition:
+    border-color 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+.quoteGlyph {
+  display: block;
+  height: 26px;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 36px;
+  line-height: 0.9;
+  letter-spacing: -0.08em;
+}
+
+.quote {
+  margin: 24px 0 0;
+}
+
+.quote p {
+  color: rgba(255, 255, 255, 0.84);
+  font-family: "Geist", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 19.2px;
+  line-height: 26px;
+  letter-spacing: -0.015em;
+  text-transform: capitalize;
+  text-wrap: pretty;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: saturate(0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.authorCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.name {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.role {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 9.5px;
+  letter-spacing: -0.005em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding-block: 20px 100px;
+  }
+
+  .railViewport {
+    width: calc(100% - 40px);
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 40px,
+      #000 calc(100% - 40px),
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 40px,
+      #000 calc(100% - 40px),
+      transparent 100%
+    );
+  }
+
+  .rail {
+    gap: 14px;
+    margin-left: 0;
+    padding-right: 40px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .card {
+    width: min(82vw, 390px);
+    min-height: 260px;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-block: 10px 80px;
+  }
+
+  .head {
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+
+  .card {
+    width: min(85vw, 360px);
+    padding: 22px 22px 20px;
+    min-height: 244px;
+  }
+
+  .quote {
+    margin-top: 20px;
+  }
+
+  .quote p {
+    font-size: 17px;
+    line-height: 24px;
+  }
+
+  .author {
+    padding-top: 22px;
+  }
+}
