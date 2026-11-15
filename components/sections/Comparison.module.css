@@ -1,0 +1,231 @@
+.section {
+  padding-block: 46px 63px;
+  background: var(--light-bg);
+  color: var(--light-ink);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 56px;
+  align-items: center;
+  margin-bottom: 47px;
+}
+
+.headLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.title {
+  max-width: 560px;
+}
+
+.headCopy {
+  max-width: 300px;
+  justify-self: end;
+  color: rgba(18, 18, 17, 0.4);
+  font-size: 11.5px;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+}
+
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(18, 18, 17, 0.15) transparent;
+}
+
+.table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.colFeature {
+  width: 19.43%;
+}
+
+.colHobbes {
+  width: 26.72%;
+}
+
+.colSmall {
+  width: 26.72%;
+}
+
+.colSmall + .colSmall {
+  width: 27.13%;
+}
+
+.table thead th {
+  height: 48px;
+  padding: 0 18px;
+  color: rgba(18, 18, 17, 0.58);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.featureHead {
+  padding-left: 2px !important;
+  color: rgba(18, 18, 17, 0.34) !important;
+  font-weight: 400 !important;
+}
+
+.hobbesHead {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.hobbesBanner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 48px;
+  width: 100%;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  background-image:
+    linear-gradient(180deg, rgba(12, 15, 17, 0.15), rgba(12, 14, 16, 0.62)),
+    url("/images/mountains-light.png");
+  background-size: cover;
+  background-position: center 54%;
+}
+
+.hobbesBanner img {
+  width: 14px;
+  height: 14px;
+  opacity: 0.92;
+}
+
+.colHead {
+  text-align: center !important;
+  border-left: 1px solid rgba(18, 18, 17, 0.055);
+}
+
+.table thead th:nth-child(3),
+.table thead th:nth-child(4) {
+  padding-inline: 0;
+}
+
+.featureCell {
+  padding: 13px 24px 13px 2px;
+  border-top: 1px solid rgba(18, 18, 17, 0.08);
+  color: rgba(18, 18, 17, 0.68);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.42;
+  letter-spacing: -0.005em;
+  vertical-align: middle;
+  height: 47px;
+  padding-block: 0;
+}
+
+.cell {
+  height: 47px;
+  padding: 0;
+  border-top: 1px solid rgba(18, 18, 17, 0.08);
+  border-left: 1px solid rgba(18, 18, 17, 0.055);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.hobbesCell {
+  background: rgba(220, 237, 245, 0.68);
+  border-left-color: transparent;
+  border-top-color: rgba(26, 74, 92, 0.08);
+}
+
+tbody tr:last-child .cell {
+  border-bottom: 0;
+}
+
+.check {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-inline: auto;
+  color: #52675d;
+}
+
+.checkGreen {
+  color: #2f7e5b;
+}
+
+.warning {
+  color: #d9b355;
+}
+
+.dot {
+  color: #b9b9b5;
+  opacity: 0.8;
+}
+
+.table tbody tr {
+  transition: background-color 0.25s var(--ease-out);
+}
+
+.table tbody tr {
+  height: 47px;
+}
+
+.table tbody tr:hover .featureCell {
+  background: rgba(18, 18, 17, 0.018);
+}
+
+.table tbody tr:hover .hobbesCell {
+  background: rgba(215, 235, 245, 0.88);
+}
+
+@media (max-width: 900px) {
+  .head {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .headCopy {
+    justify-self: start;
+    max-width: 400px;
+  }
+
+  .tableWrap {
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+    width: calc(100% + var(--pad) * 2);
+  }
+
+  .table {
+    min-width: 760px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-block: 40px 16px;
+  }
+
+  .featureCell {
+    font-size: 10.5px;
+    padding-block: 12px;
+  }
+
+  .table thead th {
+    height: 44px;
+  }
+
+  .hobbesBanner {
+    height: 44px;
+  }
+}
